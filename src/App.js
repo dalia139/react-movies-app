@@ -2,7 +2,7 @@
 import './App.css';
 // import Login from './login';
 // import Register from './Register';
-import { BrowserRouter,Route,Switch } from'react-router-dom';
+import { BrowserRouter,Route,Switch,Redirect } from'react-router-dom';
 
 import Register from "./Register";
 import NavBar from './Navbar';
@@ -23,11 +23,13 @@ import { Langcontext } from './context/langcontext';
 
   return ( <>
     
- <BrowserRouter>
+ <BrowserRouter basename={process.env.PUBLIC_URL}>
        <Langcontext.Provider value={{context,setcontext}}>
              <NavBar search={setKeyword} />
             <Switch>
             
+              <Route path="/" exact render={() => <Redirect to="/movie" />} />
+
               <Route component={Login}  path="/login" exact />
               <Route component={Register}  path="/register" exact />
               {/* <Route component={Movies}  path="/movie" exact /> */}
